@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "ShYJ-Mermaid Renderer",
+    "description": "Renders ```mermaid code blocks in the conversation into interactive diagram cards with zoom, source toggle, and a full-screen viewer.",
+    "detail": "docs/DETAIL.md"
+  }
+}

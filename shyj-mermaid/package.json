@@ -1,0 +1,44 @@
+{
+  "name": "@shyj/mermaid",
+  "version": "1.0.0",
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  },
+  "description": "把会话中的 mermaid 代码块自动渲染成图表，支持源码切换、缩放和大图查看。",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "mermaid",
+    "diagram"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/CoderSHYJ/dsh-plugins.git",
+    "directory": "shyj-mermaid"
+  }
+}

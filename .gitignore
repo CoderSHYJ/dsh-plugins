@@ -1,0 +1,35 @@
+# 依赖（插件本身不需要构建，但本地 node_modules 不进仓库）
+node_modules/
+.pnpm-store/
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# 编辑器
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# 日志
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# 构建产物 / 打包文件
+dist/
+build/
+*.tgz
+*.tar.gz
+
+# 本地私密配置（token 等，绝不能提交）
+.env
+.env.local
+*.local.json
+profiles.json
+sandboxes.json
+
+# 临时文件
+*.bak
+*.tmp
