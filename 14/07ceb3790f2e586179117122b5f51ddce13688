@@ -1,0 +1,48 @@
+shyj-habit/client.js
+  h_9dabecbb93c4a5 1-1519
+shyj-habit/cordis.patch.yml
+  h_9dabecbb93c4a5 1-12
+shyj-habit/icon.svg
+  h_9dabecbb93c4a5 1-6
+shyj-habit/index.js
+  h_9dabecbb93c4a5 1-1157
+shyj-habit/locale/en.json
+  h_9dabecbb93c4a5 1-14
+shyj-habit/locale/zh.json
+  h_9dabecbb93c4a5 1-17
+shyj-habit/package.json
+  h_9dabecbb93c4a5 1-41
+shyj-habit/src/boundary.js
+  h_9dabecbb93c4a5 1-100
+shyj-habit/src/core.js
+  h_9dabecbb93c4a5 1-265
+shyj-habit/src/extractor.js
+  h_9dabecbb93c4a5 1-103
+shyj-habit/src/feedback.js
+  h_9dabecbb93c4a5 1-141
+shyj-habit/src/injector.js
+  h_9dabecbb93c4a5 1-59
+shyj-habit/src/merger.js
+  h_9dabecbb93c4a5 1-78
+shyj-habit/src/model.js
+  h_9dabecbb93c4a5 1-111
+shyj-habit/src/session.js
+  h_9dabecbb93c4a5 1-175
+shyj-habit/src/store.js
+  h_9dabecbb93c4a5 1-300
+shyj-habit/src/types.js
+  h_9dabecbb93c4a5 1-83
+shyj-habit/src/verify.js
+  h_9dabecbb93c4a5 1-95
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "1407ceb3790f2e586179117122b5f51ddce13688",
+  "prompts": {},
+  "humans": {
+    "h_9dabecbb93c4a5": {
+      "author": "shuyunjie.1 <shuyunjie.1@jd.com>"
+    }
+  }
+}
