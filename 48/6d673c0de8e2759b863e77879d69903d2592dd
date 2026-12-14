@@ -1,0 +1,14 @@
+README.md
+  h_9dabecbb93c4a5 7-10,14,19,25,28,31,34,38-48,50,79-115
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "486d673c0de8e2759b863e77879d69903d2592dd",
+  "prompts": {},
+  "humans": {
+    "h_9dabecbb93c4a5": {
+      "author": "shuyunjie.1 <shuyunjie.1@jd.com>"
+    }
+  }
+}
