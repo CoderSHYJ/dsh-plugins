@@ -1,0 +1,34 @@
+.gitignore
+  h_9dabecbb93c4a5 1-35
+LICENSE
+  h_9dabecbb93c4a5 1-21
+README.md
+  h_9dabecbb93c4a5 1-61
+shyj-mermaid/client.js
+  h_9dabecbb93c4a5 1-340
+shyj-mermaid/cordis.patch.yml
+  h_9dabecbb93c4a5 1-3
+shyj-mermaid/docs/DETAIL.md
+  h_9dabecbb93c4a5 1-25
+shyj-mermaid/icon.svg
+  h_9dabecbb93c4a5 1-10
+shyj-mermaid/index.js
+  h_9dabecbb93c4a5 1-2
+shyj-mermaid/locale/en.json
+  h_9dabecbb93c4a5 1-7
+shyj-mermaid/locale/zh.json
+  h_9dabecbb93c4a5 1-7
+shyj-mermaid/package.json
+  h_9dabecbb93c4a5 1-44
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "fe95461e87c13b9af602bfbbf2c12f48fd072f7a",
+  "prompts": {},
+  "humans": {
+    "h_9dabecbb93c4a5": {
+      "author": "shuyunjie.1 <shuyunjie.1@jd.com>"
+    }
+  }
+}
