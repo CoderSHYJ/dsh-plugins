@@ -1,0 +1,35 @@
+{
+  "name": "@shyj/renew",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "ShYJ-renew：一条 /shyj-renew 指令把当前会话的历史从模型上下文里抹掉，相当于给对话重新开始；日志本身不删。",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "command",
+    "context",
+    "session"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/CoderSHYJ/dsh-plugins.git",
+    "directory": "shyj-renew"
+  }
+}
