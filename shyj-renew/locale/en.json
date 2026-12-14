@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "ShYJ-renew",
+    "description": "A /shyj-renew command drops the current session's history from model context, effectively restarting the conversation; the log itself is preserved."
+  }
+}

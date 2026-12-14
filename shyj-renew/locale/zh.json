@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "ShYJ-renew",
+    "description": "一条 /shyj-renew 指令把当前会话的历史从模型上下文里抹掉，相当于给对话重新开始；日志本身不删。"
+  }
+}
