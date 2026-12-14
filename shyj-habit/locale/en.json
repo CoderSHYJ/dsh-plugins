@@ -1,0 +1,14 @@
+{
+  "meta": {
+    "title": "ShYJ Habits",
+    "description": "Distill your working habits from past conversations and consult them when answering; each habit has a confidence, decays, and can be corrected."
+  },
+  "title": "ShYJ Habits",
+  "organize.button": "Organize habits",
+  "organize.busy": "Organizing…",
+  "switch.on": "Habit mode",
+  "switch.off": "Habit mode",
+  "switch.onTitle": "Your habits are being used; click to turn off",
+  "switch.offTitle": "Your habits are not used; click to turn on",
+  "panel.loadFailed": "Habit library failed to load"
+}

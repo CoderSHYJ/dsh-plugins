@@ -1,0 +1,17 @@
+{
+  "meta": {
+    "title": "ShYJ-习惯",
+    "description": "从历史会话里提炼你的做事习惯，回答时自动参考；习惯有置信度、会衰减、能被纠正。"
+  },
+  "title": "ShYJ-习惯",
+  "organize.button": "整理习惯",
+  "organize.busy": "整理中…",
+  "switch.on": "习惯模式",
+  "switch.off": "习惯模式",
+  "switch.onTitle": "习惯模式：正在参考你的习惯，点击关闭",
+  "switch.offTitle": "习惯模式：没有参考你的习惯，点击开启",
+  "panel.loadFailed": "习惯库加载失败",
+  "add.button": "＋ 记一条",
+  "add.claim": "主张",
+  "add.scope": "适用范围（可留空）"
+}

@@ -9,6 +9,7 @@
 | [shyj-mermaid](./shyj-mermaid) | 1.0.0 | 把会话中的 ` ```mermaid ` 代码块自动渲染成图表，支持源码切换、缩放和大图查看 |
 | [shyj-renew](./shyj-renew) | 0.1.0 | `/shyj-renew` 指令把当前会话的历史从模型上下文里抹掉，相当于重新开始；日志本身不删 |
 | [xbox-sandbox](./xbox-sandbox) | 0.1.0 | 在侧栏管理 Xbox 远程沙箱的生命周期（创建/查状态/销毁），带 VNC 桌面 |
+| [shyj-habit](./shyj-habit) | 0.1.0 | 长期记住你的使用习惯，并在回答时参考；支持查看/纠正/删除已记住的条目 |
 
 > ⚠️ **xbox-sandbox 仅限内网使用。** 它连接的是京东内网的 Xbox 网关（`xbox-gateway.jd.com` 等），外网环境装了也无法使用。
 
@@ -34,6 +35,12 @@ git+https://github.com/CoderSHYJ/dsh-plugins#release/shyj-renew&path:/shyj-renew
 
 ```
 git+https://github.com/CoderSHYJ/dsh-plugins#release/xbox-sandbox&path:/xbox-sandbox
+```
+
+**shyj-habit**
+
+```
+git+https://github.com/CoderSHYJ/dsh-plugins#release/shyj-habit&path:/shyj-habit
 ```
 
 装固定版本就把分支换成 tag：
