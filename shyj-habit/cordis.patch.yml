@@ -1,0 +1,12 @@
+- insert:
+    - id: shyj-habit
+      name: '@shyj/habit'
+      config:
+        provider: dongcc
+        model: DeepSeek-V4.1-Flash-A-joybuilder
+        extractor: default
+        injector: default
+        merger: default
+        maxSessions: 200
+        maxMessagesPerSession: 80
+        dataDir: ''
