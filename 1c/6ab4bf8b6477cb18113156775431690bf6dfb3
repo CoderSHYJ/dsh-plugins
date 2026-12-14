@@ -1,0 +1,26 @@
+README.md
+  h_9dabecbb93c4a5 10,14-16,22-27,38-45,58-63,78,81
+shyj-renew/cordis.patch.yml
+  h_9dabecbb93c4a5 1-3
+shyj-renew/icon.svg
+  h_9dabecbb93c4a5 1-7
+shyj-renew/index.js
+  h_9dabecbb93c4a5 1-93
+shyj-renew/locale/en.json
+  h_9dabecbb93c4a5 1-6
+shyj-renew/locale/zh.json
+  h_9dabecbb93c4a5 1-6
+shyj-renew/package.json
+  h_9dabecbb93c4a5 1-35
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "1c6ab4bf8b6477cb18113156775431690bf6dfb3",
+  "prompts": {},
+  "humans": {
+    "h_9dabecbb93c4a5": {
+      "author": "shuyunjie.1 <shuyunjie.1@jd.com>"
+    }
+  }
+}
