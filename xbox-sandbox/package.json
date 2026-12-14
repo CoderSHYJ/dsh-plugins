@@ -1,0 +1,45 @@
+{
+  "name": "@shyj/xbox-sandbox",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "ShYJ-XBox沙箱：在侧栏管理 Xbox 远程沙箱的生命周期（创建/查状态/销毁），认证配置持久化在本地。",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "client.novnc-rfb.js",
+    "icon.svg"
+  ],
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true
+    }
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "xbox",
+    "sandbox",
+    "vnc"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/CoderSHYJ/dsh-plugins.git",
+    "directory": "xbox-sandbox"
+  }
+}
