@@ -11,37 +11,48 @@
 
 ## 安装
 
-在 DSH 里用 `plugin_manager` 安装，`target` 填对应的 spec。推荐装到具体 tag，版本确定、可复现。
+在 DSH 里用 `plugin_manager` 安装，`target` 填对应的 spec。
+
+每个插件有**独立的发布分支** `release/<目录名>`，分支上只含该插件的代码，安装时不会带上其它插件。
 
 **shyj-mermaid**
 
 ```
-git+https://github.com/CoderSHYJ/dsh-plugins#shyj-mermaid@v1.0.0&path:/shyj-mermaid
+git+https://github.com/CoderSHYJ/dsh-plugins#release/shyj-mermaid&path:/shyj-mermaid
 ```
 
 **shyj-renew**
 
 ```
-git+https://github.com/CoderSHYJ/dsh-plugins#shyj-renew@v0.1.0&path:/shyj-renew
+git+https://github.com/CoderSHYJ/dsh-plugins#release/shyj-renew&path:/shyj-renew
 ```
 
-不写 tag 就跟随 `main`，得到的是最新提交：
+装固定版本就把分支换成 tag：
 
 ```
-git+https://github.com/CoderSHYJ/dsh-plugins#path:/shyj-mermaid
+git+https://github.com/CoderSHYJ/dsh-plugins#shyj-mermaid@v1.0.0&path:/shyj-mermaid
 ```
 
-> `#path:/目录名` 是指定子目录的关键，写错会装不上。`#` 后面 `tag` 与 `path` 之间用 `&` 连接。
+> `#path:/目录名` 是指定子目录的关键，写错会装不上；`#` 后面分支（或 tag）与 `path` 之间用 `&` 连接。
+
+多个插件可以自由组合不同版本，互不影响：
+
+```
+shyj-mermaid 用 v1.0.0，shyj-renew 用 v0.1.0
+```
 
 装完**重启 DSH** 生效。
 
-### 关于 tag 与 zip
+### 为什么用 release 分支
 
-GitHub 的 tag 标记的是**整个仓库的一次提交**，不是单个插件。所以 `shyj-renew@v0.1.0` 的 zip 里同时含有 mermaid 的代码。
+`main` 分支上是所有插件，但 GitHub 的 tag/分支快照都是**整个仓库**，直接从 `main` 装会把其它插件的代码一起下载下来。
 
-这**不影响安装** —— `#path:/目录名` 让 pnpm 只把对应子目录装进去，其余内容被丢弃。装出来的 `node_modules/@shyj/renew/` 里只有 renew 自己的文件。
+`release/*` 分支由脚本从 `main` 生成，只保留单个插件的目录，所以：
 
-代价仅是下载量略大（整个仓库几十 KB），可以忽略。
+- 下载包里只有该插件的代码
+- 装某个插件不会顺带看到其它插件的源码
+
+`release/*` 分支**由脚本维护，不要手动改**，否则会和 `main` 不同步。
 
 ### 关于更新提示
 
@@ -56,62 +67,70 @@ git ls-remote --tags https://github.com/CoderSHYJ/dsh-plugins.git
 ## 仓库结构
 
 ```
-dsh-plugins/
-├── shyj-mermaid/          # 一个插件一个目录
-│   ├── package.json       # 独立包，可单独安装
-│   ├── index.js           # Host 端（可留空）
-│   ├── client.js          # Client 端（Web UI）
-│   ├── cordis.patch.yml   # 插件注册补丁
-│   ├── locale/            # 中英文案
+dsh-plugins/                  # main 分支：开发用，所有插件都在这
+├── shyj-mermaid/             # 一个插件一个目录
+│   ├── package.json          # 独立包，可单独安装
+│   ├── index.js              # Host 端（可留空）
+│   ├── client.js             # Client 端（Web UI）
+│   ├── cordis.patch.yml      # 插件注册补丁
+│   ├── locale/               # 中英文案
 │   ├── icon.svg
-│   └── docs/DETAIL.md     # 插件详情页
-├── shyj-renew/            # 纯 Host 插件，没有 client.js
+│   └── docs/DETAIL.md        # 插件详情页
+├── shyj-renew/               # 纯 Host 插件，没有 client.js
 │   ├── package.json
 │   ├── index.js
 │   ├── cordis.patch.yml
 │   ├── locale/
 │   └── icon.svg
+├── scripts/
+│   └── release.sh            # 从 main 生成发布分支
 └── README.md
 ```
 
-一个仓库放多个插件是为了维护方便。安装时用 `#path:` 只要其中一个，不会连累其它的。
+分支：
+
+```
+main                 开发主线，所有插件
+release/shyj-mermaid 只有 shyj-mermaid/   ← 脚本生成
+release/shyj-renew   只有 shyj-renew/     ← 脚本生成
+```
+
+**只在 `main` 上开发。** `release/*` 分支由脚本从 `main` 生成，不要手动修改。
 
 ## 发版
 
-每个插件**独立版本、独立发布**，互不影响。tag 统一用 `<目录名>@v<版本号>` 的形式，避免多个插件的 tag 撞名。
+每个插件**独立版本、独立发布**，互不影响。
 
-以只更新 shyj-mermaid 为例：
+发版只需两步：
 
 ```bash
-# 1. 只改 shyj-mermaid/package.json 的 version，比如 1.0.0 → 1.1.0
-# 2. 提交
+# 1. 改 <插件>/package.json 的 version（比如 1.0.0 → 1.1.0），提交
 git add -A
 git commit -m "mermaid: 1.1.0"
+git push origin main
 
-# 3. 打该插件专属的 tag（不写 commit 即打在 HEAD 上）
-git tag shyj-mermaid@v1.1.0
-
-# 4. 推送
-git push origin main --tags
+# 2. 跑脚本，自动生成发布分支 + 打 tag + 推送
+./scripts/release.sh shyj-mermaid
 ```
+
+脚本会做这些检查：工作区必须干净、必须在 `main` 上、`package.json` 版本号不能用过。它打印出的 tag 形如 `shyj-mermaid@v1.1.0`。
 
 `shyj-renew` 不受任何影响，仍停在它自己的版本上。
 
-安装方按新 tag 重装即可升级：
+安装方升级：
 
 ```
 git+https://github.com/CoderSHYJ/dsh-plugins#shyj-mermaid@v1.1.0&path:/shyj-mermaid
 ```
 
-现有 tag：
+现有分支与 tag：
 
 ```bash
-git tag -l
-# shyj-mermaid@v1.0.0
-# shyj-renew@v0.1.0
+git branch -a          # main, release/shyj-mermaid, release/shyj-renew
+git tag -l             # shyj-mermaid@v1.0.0, shyj-renew@v0.1.0
 ```
 
-> 打 tag 前先确认当前提交包含了该插件的最新改动。给 A 插件的 tag 打在只改了 B 的提交上，会得到「版本号是新的、代码是旧的」的结果，不易察觉。
+> 忘记跑脚本直接打 tag 的话，tag 会落在 `main` 的提交上，安装时又会把全部插件下载下来。**发版一律走脚本。**
 
 ## 开发
 
