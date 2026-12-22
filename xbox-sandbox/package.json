@@ -1,0 +1,56 @@
+{
+  "name": "@shyj/xbox-sandbox",
+  "version": "0.2.0",
+  "type": "module",
+  "description": "ShYJ-XBox沙箱：侧栏管理 Xbox 沙箱生命周期；模板与每个沙箱的独立配置快照保存在本地 v2 存储中。",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./runtime": "./runtime.js",
+    "./store-v2": "./store-v2.js",
+    "./migrate": "./migrate-v2.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "runtime.js",
+    "store-v2.js",
+    "migrate-v2.js",
+    "scripts/migrate-v2.mjs",
+    "README.md",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "client.novnc-rfb.js",
+    "icon.svg"
+  ],
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true
+    }
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "xbox",
+    "sandbox",
+    "vnc"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/CoderSHYJ/dsh-plugins.git",
+    "directory": "xbox-sandbox"
+  }
+}

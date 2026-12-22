@@ -1,0 +1,3 @@
+- insert:
+    - id: xbox-sandbox
+      name: '@shyj/xbox-sandbox'
