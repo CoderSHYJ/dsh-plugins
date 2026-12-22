@@ -7,13 +7,14 @@ window.__ModuleLoader__.load({
 
     const LOCALE_ZH = {
       title: 'Xbox 沙箱',
-      'config.title': '认证配置',
+      'config.title': '模板（新建沙箱时复制）',
       'config.token': 'Token',
       'config.id': 'ID',
       'config.pin': 'PIN',
       'config.env': '环境',
       'config.save': '保存',
       'config.cancel': '取消',
+      'config.cancelEdit': '取消编辑',
       'config.edit': '编辑',
       'config.masked': '已配置（token 掩码）',
       'config.empty': '未配置',
@@ -23,8 +24,8 @@ window.__ModuleLoader__.load({
       'sandbox.destroy': '销毁',
       'sandbox.archive': '归档',
       'sandbox.restore': '恢复',
-      'sandbox.clear': '清除',
-      'sandbox.clearHint': '强制释放',
+      'sandbox.clear': '清除本地记录',
+      'sandbox.clearHint': '清除本地记录（不会销毁远端沙箱）',
       'sandbox.empty': '还没有沙箱，点「新建」创建一个',
       'sandbox.id': '沙箱 ID',
       'sandbox.list': '沙箱列表',
@@ -38,7 +39,7 @@ window.__ModuleLoader__.load({
       'status.COMPLETED': '已释放',
       'status.FAILED': '已失败',
       'status.UNKNOWN': '未知',
-      'error.config': '请先在上方配置认证信息',
+      'error.config': '请先新建可用模板，再新建沙箱',
       'error.request': '请求失败',
       'env.test': '测试',
       'env.preview': '预发',
@@ -104,25 +105,57 @@ window.__ModuleLoader__.load({
       'code.args': '参数',
       'code.empty': '还没有运行过代码',
       'config.name': '名称',
-      'config.namePlaceholder': '给这套配置起个名，比如「测试·我的pin」',
+      'config.namePlaceholder': '给模板起个名，比如「测试·我的 pin」',
       'config.add': '新增',
       'config.isDefault': '默认',
       'config.setDefault': '设为默认',
-      'config.remove': '删除这套配置',
+      'config.remove': '删除模板',
       'sandbox.profile': '配置',
       'sandbox.profileUnknown': '配置已删除',
       'sandbox.destroying': '销毁中…',
       'sandbox.refreshing': '刷新中…',
+      'config.listHint': '模板只是新建时的复制来源；已有沙箱使用各自的独立快照，修改或删除模板不会改变它们。',
+      'config.tokenHint': 'Token 为可编辑、可选择、可复制的明文；留空或提交掩码会保留原 Token。',
+      'config.reload': '重新读取（放弃当前输入）',
+      'template.addTitle': '新建模板',
+      'template.editTitle': '编辑模板',
+      'sandbox.config': '配置',
+      'sandbox.configEdit': '编辑该沙箱独立配置',
+      'sandbox.configStateLabel': '配置状态',
+      'sandbox.configState.ready': '正常',
+      'sandbox.configState.token-missing': '缺 Token',
+      'sandbox.configState.missing': '缺少配置',
+      'sandbox.configState.deleted': '原归属已删除',
+      'sandbox.configState.ambiguous': '原归属有歧义',
+      'sandbox.configState.unbound': '未绑定',
+      'sandbox.configState.invalid': '原归属失效',
+      'sandbox.initialTemplate': '初始模板副本',
+      'sandbox.defaultTemplate': '默认模板',
+      'sandbox.noDefaultTemplate': '请选择一个模板',
+      'sandbox.initialTemplateHint': '新建时复制所选模板；之后此沙箱的配置独立变化。',
+      'sandbox.noTemplates': '还没有可用模板。请先在上方新增模板并填写 Token，才能新建沙箱。',
+      'sandbox.chooseTemplate': '选择模板',
+      'sandboxConfig.title': '沙箱独立配置',
+      'sandboxConfig.hint': '只影响此沙箱的快照；保存不会修改任何模板或其他沙箱。Token 输入框显示可复制明文。',
+      'sandboxConfig.close': '关闭配置编辑器',
+      'sandboxConfig.loading': '正在读取该沙箱配置…',
+      'sandboxConfig.reload': '重新读取最新配置（放弃当前输入）',
+      'sandboxConfig.adoptTitle': '该沙箱没有独立配置',
+      'sandboxConfig.adoptHint': '显式选择一个模板，将当前字段和 Token 复制为该沙箱的独立快照。之后模板再变也不影响它。',
+      'sandboxConfig.adopt': '采用模板副本',
+      'sandboxConfig.adopted': '已采用',
+      'sandboxConfig.unavailableTemplate': '不可用（缺少 Token）',
     }
     const LOCALE_EN = {
       title: 'Xbox sandbox',
-      'config.title': 'Auth config',
+      'config.title': 'Templates (copied for new sandboxes)',
       'config.token': 'Token',
       'config.id': 'ID',
       'config.pin': 'PIN',
       'config.env': 'Environment',
       'config.save': 'Save',
       'config.cancel': 'Cancel',
+      'config.cancelEdit': 'Cancel editing',
       'config.edit': 'Edit',
       'config.masked': 'Configured (token masked)',
       'config.empty': 'Not configured',
@@ -132,8 +165,8 @@ window.__ModuleLoader__.load({
       'sandbox.destroy': 'Destroy',
       'sandbox.archive': 'Archive',
       'sandbox.restore': 'Restore',
-      'sandbox.clear': 'Clear',
-      'sandbox.clearHint': 'Force clear',
+      'sandbox.clear': 'Clear local record',
+      'sandbox.clearHint': 'Clear local record (does not destroy the remote sandbox)',
       'sandbox.empty': 'No sandboxes yet. Click "New" to create one.',
       'sandbox.id': 'Sandbox ID',
       'sandbox.list': 'Sandboxes',
@@ -147,7 +180,7 @@ window.__ModuleLoader__.load({
       'status.COMPLETED': 'Released',
       'status.FAILED': 'Failed',
       'status.UNKNOWN': 'Unknown',
-      'error.config': 'Please configure auth above first',
+      'error.config': 'Add a usable template first, then create a sandbox',
       'error.request': 'Request failed',
       'env.test': 'Test',
       'env.preview': 'Preview',
@@ -217,11 +250,42 @@ window.__ModuleLoader__.load({
       'config.add': 'Add',
       'config.isDefault': 'Default',
       'config.setDefault': 'Set as default',
-      'config.remove': 'Delete this profile',
+      'config.remove': 'Delete this template',
       'sandbox.profile': 'Profile',
       'sandbox.profileUnknown': 'Profile deleted',
       'sandbox.destroying': 'Destroying…',
       'sandbox.refreshing': 'Refreshing…',
+      'config.listHint': 'Templates are only copy sources for new sandboxes. Existing sandboxes keep their own snapshots; editing or deleting a template never changes them.',
+      'config.tokenHint': 'The token is an editable, selectable plain-text field. Leaving it blank or submitting the mask keeps the stored token.',
+      'config.reload': 'Reload (discard current input)',
+      'template.addTitle': 'New template',
+      'template.editTitle': 'Edit template',
+      'sandbox.config': 'Config',
+      'sandbox.configEdit': 'Edit this sandbox’s own config',
+      'sandbox.configStateLabel': 'Config state',
+      'sandbox.configState.ready': 'Ready',
+      'sandbox.configState.token-missing': 'Token missing',
+      'sandbox.configState.missing': 'Config missing',
+      'sandbox.configState.deleted': 'Source deleted',
+      'sandbox.configState.ambiguous': 'Ambiguous source',
+      'sandbox.configState.unbound': 'Unbound',
+      'sandbox.configState.invalid': 'Invalid source',
+      'sandbox.initialTemplate': 'Initial template copy',
+      'sandbox.defaultTemplate': 'Default template',
+      'sandbox.noDefaultTemplate': 'Choose a template',
+      'sandbox.initialTemplateHint': 'Copied at creation. The sandbox config then changes independently.',
+      'sandbox.noTemplates': 'No usable template yet. Add a template with a token above before creating a sandbox.',
+      'sandbox.chooseTemplate': 'Choose template',
+      'sandboxConfig.title': 'Sandbox-owned config',
+      'sandboxConfig.hint': 'Only this sandbox snapshot changes. Saving never edits a template or another sandbox. The token field is selectable plain text.',
+      'sandboxConfig.close': 'Close config editor',
+      'sandboxConfig.loading': 'Reading this sandbox’s config…',
+      'sandboxConfig.reload': 'Reload latest config (discard current input)',
+      'sandboxConfig.adoptTitle': 'This sandbox has no owned config',
+      'sandboxConfig.adoptHint': 'Explicitly choose a template to copy its current fields and token into an independent sandbox snapshot. Later template changes do not affect it.',
+      'sandboxConfig.adopt': 'Adopt template copy',
+      'sandboxConfig.adopted': 'Adopted',
+      'sandboxConfig.unavailableTemplate': 'Unavailable (missing token)',
     }
 
     const TAB_KIND = 'xbox-sandbox'
@@ -231,6 +295,7 @@ window.__ModuleLoader__.load({
 
     // 宿主主题变量，深浅色自动跟随
     const C = {
+      bg0: 'var(--dsw-alias-bg-overlay)',
       bg1: 'var(--dsw-alias-bg-layer-1)',
       bg2: 'var(--dsw-alias-bg-layer-2)',
       bg3: 'var(--dsw-alias-bg-layer-3)',
@@ -330,7 +395,19 @@ window.__ModuleLoader__.load({
         signal,
       })
       const data = await res.json().catch(() => null)
-      if (!data?.ok) throw new Error(data?.message || `HTTP ${res.status}`)
+      if (!data?.ok) {
+        const error = new Error(data?.message || `HTTP ${res.status}`)
+        error.code = data?.code || ''
+        error.status = res.status
+        // Conflicts carry only version metadata, never credentials. Copying it
+        // lets the editor offer an explicit reload instead of merging silently.
+        if (data && typeof data === 'object') {
+          for (const key of ['currentRevision', 'currentConfigId', 'currentConfigRevision', 'configId', 'configRevision']) {
+            if (data[key] !== undefined) error[key] = data[key]
+          }
+        }
+        throw error
+      }
       return data
     }
 
@@ -342,191 +419,564 @@ window.__ModuleLoader__.load({
       )
     }
 
-    // ── 配置区 ────────────────────────────────────────────
-    // ── 配置区：多套认证配置，沙箱各自归属 ────────────────
-    function ConfigSection({ t, onSaved }) {
-      const [store, setStore] = useState(null)   // { profiles, defaultId }
-      const [editing, setEditing] = useState(null) // 正在编辑的 profile 副本，null = 列表
+    // ── 初始模板区（只用于新建复制；不是现有沙箱的认证来源） ──────────────
+    function TemplateSection({ t, onSaved }) {
+      const [store, setStore] = useState(null) // { templates, defaultTemplateId, revision }
+      const [editing, setEditingState] = useState(null) // 只保存当前正在编辑的这一项的原始 token
       const [saving, setSaving] = useState(false)
+      const [opening, setOpening] = useState('')
       const [err, setErr] = useState('')
+      const [errCode, setErrCode] = useState('')
+      const epochRef = useRef(0)
+      const busyRef = useRef(null)
+      const storeRef = useRef(null)
+      const editingRef = useRef(null)
+
+      const updateEditing = (next) => {
+        editingRef.current = next
+        setEditingState(next)
+      }
+      const normalize = (d) => ({
+        templates: d.templates ?? [],
+        defaultTemplateId: d.defaultTemplateId ?? '',
+        revision: d.revision ?? 0,
+      })
+      const accept = (d, attempt) => {
+        if (epochRef.current !== attempt || busyRef.current?.epoch !== attempt) return false
+        const next = normalize(d)
+        storeRef.current = next
+        setStore(next)
+        return true
+      }
 
       const load = async () => {
         try {
-          const d = await postJson('/config')
-          setStore({ profiles: d.profiles ?? [], defaultId: d.defaultId ?? '' })
-        } catch (e) { setErr(e.message) }
+          const d = await postJson('/templates', {})
+          const next = normalize(d)
+          storeRef.current = next
+          setStore(next)
+        } catch (e) { setErr(e.message); setErrCode(e.code || '') }
       }
       useEffect(() => { load() }, [])
 
-      const act = async (payload) => {
-        setSaving(true); setErr('')
+      const act = async (payload, form) => {
+        if (busyRef.current) return false
+        if (payload?.op === 'save') {
+          // 取消后保存闭包里的旧表单已不属于 editingRef，必须彻底失效。
+          if (!editingRef.current || form !== editingRef.current) return false
+        } else if (editingRef.current) return false
+        const attempt = ++epochRef.current
+        busyRef.current = { kind: 'write', epoch: attempt }
+        setSaving(true); setErr(''); setErrCode('')
         try {
-          const d = await postJson('/config', payload)
-          setStore({ profiles: d.profiles ?? [], defaultId: d.defaultId ?? '' })
-          onSaved && onSaved()
+          const d = await postJson('/templates', payload)
+          if (!accept(d, attempt)) return false
+          onSaved && onSaved(d)
           return true
-        } catch (e) { setErr(e.message); return false } finally { setSaving(false) }
+        } catch (e) {
+          if (epochRef.current === attempt && busyRef.current?.epoch === attempt) {
+            setErr(e.message); setErrCode(e.code || '')
+          }
+          return false
+        } finally {
+          if (epochRef.current === attempt && busyRef.current?.epoch === attempt) {
+            busyRef.current = null
+            setSaving(false)
+          }
+        }
       }
 
-      const envs = ['test', 'preview', 'production']
-      // 标题行：左边标题，右边「新增」——不再单独占一行按钮
-      const titleRow = (right) => h('div', {
-        style: { display: 'flex', alignItems: 'center', gap: 8, padding: '20px 20px 10px' },
-      },
-        h('div', { style: { flex: 1, minWidth: 0, fontSize: 15, fontWeight: 700, color: 'var(--dsw-alias-label-primary)', lineHeight: '22px' } }, t('config.title')),
-        right || null,
-      )
-      // 三项并排：标签在上、值在下，横向铺满不浪费宽度
-      const field = (label, value, mono) => h('div', {
-        style: { flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 1 },
-      },
-        h('span', { style: { fontSize: 10, color: 'var(--dsw-alias-label-tertiary)', whiteSpace: 'nowrap' } }, label),
-        h('span', {
-          style: {
-            fontSize: 12, color: 'var(--dsw-alias-label-secondary)',
-            fontFamily: mono ? 'ui-monospace, SFMono-Regular, Menlo, monospace' : 'inherit',
-            overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
-          },
-          title: value || '',
-        }, value || '—'),
-      )
+      // 只有点「编辑」时才读取被选中的单个模板的完整原始值；列表永远只拿掩码。
+      const openEdit = async (p) => {
+        if (opening || saving || editingRef.current || busyRef.current) return
+        const listTarget = storeRef.current?.templates?.find((x) => x.templateId === p.templateId)
+        if (!listTarget) { setErr('模板已不存在，请刷新'); return }
+        const attempt = ++epochRef.current
+        busyRef.current = { kind: 'read', epoch: attempt, templateId: p.templateId }
+        setOpening(p.templateId); setErr(''); setErrCode('')
+        try {
+          const d = await postJson('/templates', { op: 'read', templateId: p.templateId })
+          if (epochRef.current !== attempt || busyRef.current?.epoch !== attempt) return
+          const raw = d?.template
+          if (!raw || raw.templateId !== p.templateId || typeof raw.token !== 'string') throw new Error('读取模板失败')
+          if (/^(?:\*\*\*\*|••••)/.test(raw.token)) throw new Error('读取模板失败：服务端返回了掩码')
+          updateEditing({
+            templateId: raw.templateId, revision: raw.revision,
+            name: String(raw.name ?? ''), env: raw.env, token: raw.token, id: String(raw.id ?? ''), pin: String(raw.pin ?? ''),
+          })
+        } catch (e) {
+          if (epochRef.current === attempt && busyRef.current?.epoch === attempt) {
+            setErr(e.message); setErrCode(e.code || '')
+          }
+        } finally {
+          if (epochRef.current === attempt && busyRef.current?.epoch === attempt) {
+            busyRef.current = null
+            setOpening('')
+          }
+        }
+      }
 
-      if (!store) return h('div', { style: { padding: '20px', color: C.sub, fontSize: 13 } }, err || '…')
+      const startNew = () => {
+        if (busyRef.current || editingRef.current) return
+        setErr(''); setErrCode('')
+        updateEditing({ name: '', env: 'test', token: '', id: '', pin: '' })
+      }
 
-      // 编辑态 / 新建态
-      if (editing) {
-        const isNew = !editing.profileId
-        const envVal = editing.env || 'test'
-        // 编辑用的字段：标签在上、输入框在下，横向铺满
-        const editField = (label, val, onChange, ph, mono) => h('div', {
-          style: { flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 1 },
-        },
-          h('span', { style: { fontSize: 10, color: 'var(--dsw-alias-label-tertiary)', whiteSpace: 'nowrap' } }, label),
-          h('input', {
-            style: {
-              width: '100%', minWidth: 0, boxSizing: 'border-box', border: 'none', background: 'transparent',
-              color: 'var(--dsw-alias-label-secondary)', font: 'inherit', fontSize: 12,
-              outline: 'none', padding: 0,
-              fontFamily: mono ? 'ui-monospace, SFMono-Regular, Menlo, monospace' : 'inherit',
-            },
-            value: val || '', placeholder: ph || '', onChange,
-          }),
+      const reloadEditing = async () => {
+        const current = editingRef.current
+        if (!current?.templateId || busyRef.current) return
+        const attempt = ++epochRef.current
+        busyRef.current = { kind: 'read', epoch: attempt, templateId: current.templateId }
+        setOpening(current.templateId); setErr(''); setErrCode('')
+        try {
+          const d = await postJson('/templates', { op: 'read', templateId: current.templateId })
+          if (epochRef.current !== attempt || busyRef.current?.epoch !== attempt) return
+          const raw = d?.template
+          if (!raw || raw.templateId !== current.templateId || typeof raw.token !== 'string') throw new Error('读取模板失败')
+          // 这是用户明确点击“放弃当前输入”后的覆盖；冲突本身不会自动走到这里。
+          updateEditing({
+            templateId: raw.templateId, revision: raw.revision,
+            name: String(raw.name ?? ''), env: raw.env, token: raw.token, id: String(raw.id ?? ''), pin: String(raw.pin ?? ''),
+          })
+        } catch (e) {
+          if (epochRef.current === attempt && busyRef.current?.epoch === attempt) {
+            setErr(e.message); setErrCode(e.code || '')
+          }
+        } finally {
+          if (epochRef.current === attempt && busyRef.current?.epoch === attempt) {
+            busyRef.current = null
+            setOpening('')
+          }
+        }
+      }
+
+      // 取消/关闭可打断异步读取，也立即丢弃表单里的明文；迟到响应因 epoch 不再生效。
+      const cancelEdit = () => {
+        if (!editingRef.current && !busyRef.current) return
+        epochRef.current += 1
+        busyRef.current = null
+        setSaving(false); setOpening('')
+        updateEditing(null)
+        setErr(''); setErrCode('')
+      }
+
+      const editField = (key, value) => {
+        if (!editingRef.current || busyRef.current?.kind === 'write') return
+        updateEditing({ ...editingRef.current, [key]: value })
+      }
+
+      const saveEditing = async () => {
+        const current = editingRef.current
+        if (!current || busyRef.current) return
+        const template = { name: current.name, env: current.env, token: current.token, id: current.id, pin: current.pin }
+        const payload = { op: 'save', template }
+        if (current.templateId) {
+          payload.templateId = current.templateId
+          payload.expectedTemplateRevision = current.revision
+        }
+        const ok = await act(payload, current)
+        if (ok && editingRef.current === current) {
+          epochRef.current += 1
+          updateEditing(null)
+        }
+      }
+
+      if (!store) {
+        return h('section', { style: { padding: '14px 20px', borderBottom: `1px solid ${C.border1}` } },
+          h('div', { style: { fontSize: 12, color: C.sub } }, t('config.title')),
+          err && h('div', { role: 'alert', style: { fontSize: 12, color: C.err, marginTop: 6 } }, err),
         )
-        const envSelect = h('select', {
-          style: {
-            background: 'transparent', border: 'none', outline: 'none', cursor: 'pointer',
-            color: 'var(--dsw-alias-label-secondary)', font: 'inherit', fontSize: 12, padding: 0,
-          },
-          value: envVal,
-          onChange: (e) => setEditing((x) => ({ ...x, env: e.target.value })),
-        }, ...envs.map((e) => h('option', { key: e, value: e }, t('env.' + e))))
+      }
 
-        return h('div', { style: { borderBottom: `1px solid ${C.border1}` } },
-          titleRow(),
-          h('div', { style: { padding: '0 20px 16px', display: 'flex', flexDirection: 'column', gap: 8 } },
-            h('div', { style: { ...S.card, padding: '10px 12px', borderColor: 'var(--dsw-alias-state-warn-secondary)' } },
-              h('div', { style: { display: 'flex', alignItems: 'center', gap: 6, marginBottom: 8 } },
-                h('span', { style: { ...S.badge(S.envBadge(envVal)), flexShrink: 0, fontSize: 10, padding: '1px 6px' } }, t('env.' + envVal)),
-                h('input', {
-                  style: {
-                    flex: 1, minWidth: 0, border: 'none', background: 'transparent', outline: 'none',
-                    color: 'var(--dsw-alias-label-primary)', font: 'inherit', fontSize: 13, fontWeight: 600, padding: 0,
-                  },
-                  value: editing.name || '', placeholder: t('config.namePlaceholder'),
-                  onChange: (e) => setEditing((x) => ({ ...x, name: e.target.value })),
-                }),
-              ),
-              h('div', { style: { marginBottom: 8 } },
-                h('div', { style: { display: 'flex', alignItems: 'baseline', gap: 8 } },
-                  h('span', { style: { flexShrink: 0, fontSize: 11, color: 'var(--dsw-alias-label-tertiary)' } }, t('config.env')),
-                  h('span', { style: { flex: 1 } }),
-                  envSelect,
-                ),
-              ),
-              h('div', { style: { display: 'flex', gap: 8 } },
-                editField(t('config.pin'), editing.pin, (e) => setEditing((x) => ({ ...x, pin: e.target.value })), isNew ? t('config.pin') : '', true),
-                editField(t('config.id'), editing.id, (e) => setEditing((x) => ({ ...x, id: e.target.value })), isNew ? t('config.id') : '', true),
-                editField(t('config.token'), editing.token, (e) => setEditing((x) => ({ ...x, token: e.target.value })), isNew ? t('config.token') : '留空不修改', true),
-              ),
+      const locked = !!opening || saving || !!busyRef.current
+      const row = { display: 'flex', flexDirection: 'column', gap: 8 }
+      return h('section', { style: { padding: '14px 20px', borderBottom: `1px solid ${C.border1}` } },
+        h('div', { style: { display: 'flex', alignItems: 'center', gap: 8 } },
+          h('div', { style: { fontSize: 12, fontWeight: 600, color: C.text } }, t('config.title')),
+          !editing && h('button', {
+            type: 'button', style: { ...S.btnGhost, padding: '3px 9px', fontSize: 11 },
+            disabled: locked, onClick: startNew, 'aria-label': t('template.addTitle'),
+          }, t('config.add')),
+        ),
+        h('div', { style: { fontSize: 11, color: C.sub, marginTop: 5, lineHeight: 1.5 } }, t('config.listHint')),
+        err && h('div', { role: 'alert', style: { fontSize: 12, color: C.err, marginTop: 6 } }, err),
+
+        editing
+          ? h('div', { style: { ...row, marginTop: 10 } },
+            h('div', { style: { fontSize: 12, color: C.text, fontWeight: 600 } },
+              editing.templateId ? t('template.editTitle') : t('template.addTitle')),
+            h('label', { style: { fontSize: 11, color: C.sub } }, t('config.name'),
+              h('input', {
+                style: { ...S.input, marginTop: 3 }, value: editing.name, 'aria-label': 'config.name',
+                placeholder: t('config.namePlaceholder'), autoComplete: 'off',
+                disabled: saving, onChange: (e) => editField('name', e.target.value),
+              }),
             ),
-            err ? h('div', { style: { fontSize: 12, color: C.err } }, err) : null,
-            h('div', { style: { display: 'flex', gap: 8 } },
+            h('label', { style: { fontSize: 11, color: C.sub } }, t('config.env'),
+              h('select', {
+                style: { ...S.input, marginTop: 3 }, value: editing.env, 'aria-label': 'config.env', disabled: saving,
+                onChange: (e) => editField('env', e.target.value),
+              }, ['test', 'preview', 'production'].map((v) => h('option', { key: v, value: v }, t('env.' + v)))),
+            ),
+            h('label', { style: { fontSize: 11, color: C.sub } }, t('config.token'),
+              h('input', {
+                type: 'text', style: { ...S.input, marginTop: 3, fontFamily: 'monospace' }, value: editing.token,
+                'aria-label': 'config.token', autoComplete: 'off', spellCheck: false, disabled: saving,
+                onChange: (e) => editField('token', e.target.value),
+              }),
+            ),
+            h('div', { style: { fontSize: 10, color: C.sub, lineHeight: 1.5 } }, t('config.tokenHint')),
+            h('label', { style: { fontSize: 11, color: C.sub } }, t('config.id'),
+              h('input', {
+                style: { ...S.input, marginTop: 3 }, value: editing.id, 'aria-label': 'config.id',
+                autoComplete: 'off', disabled: saving, onChange: (e) => editField('id', e.target.value),
+              }),
+            ),
+            h('label', { style: { fontSize: 11, color: C.sub } }, t('config.pin'),
+              h('input', {
+                style: { ...S.input, marginTop: 3 }, value: editing.pin, 'aria-label': 'config.pin',
+                autoComplete: 'off', disabled: saving, onChange: (e) => editField('pin', e.target.value),
+              }),
+            ),
+            h('div', { style: { display: 'flex', gap: 6, flexWrap: 'wrap' } },
               h('button', {
-                style: { ...S.btnPrimary, padding: '5px 14px', fontSize: 12 }, disabled: saving,
-                onClick: async () => {
-                  const ok = await act({ op: 'save', profile: editing })
-                  if (ok) setEditing(null)
-                },
-              }, saving ? '…' : t('config.save')),
-              h('button', { style: { ...S.btnGhost, padding: '5px 12px', fontSize: 12 }, onClick: () => { setEditing(null); setErr('') } }, t('config.cancel')),
+                type: 'button', style: { ...S.btnPrimary, padding: '5px 12px', fontSize: 12 },
+                disabled: saving, onClick: saveEditing, 'aria-label': t('config.save'),
+              }, saving ? t('config.save') + '…' : t('config.save')),
+              // 取消始终可用：即使旧保存闭包仍在等响应，也会被代次检查丢弃并清掉明文。
+              h('button', {
+                type: 'button', style: { ...S.btnGhost, padding: '5px 12px', fontSize: 12 },
+                onClick: cancelEdit, 'aria-label': t('config.cancel'),
+              }, t('config.cancel')),
+              !!editing.templateId && !!errCode && !saving && h('button', {
+                type: 'button', style: { ...S.btnGhost, padding: '5px 12px', fontSize: 12 },
+                onClick: reloadEditing, disabled: saving,
+              }, t('config.reload')),
+              !!editing.templateId && h('button', {
+                type: 'button', style: { ...S.btnGhost, padding: '5px 12px', fontSize: 12 },
+                onClick: cancelEdit, disabled: saving,
+                'aria-label': t('config.cancelEdit'),
+              }, t('config.cancelEdit')),
             ),
+          )
+          : h('div', { style: { marginTop: 10, display: 'flex', flexDirection: 'column', gap: 6 } },
+            store.templates.length === 0
+              ? h('div', { style: { fontSize: 12, color: C.sub } }, t('config.empty'))
+              : store.templates.map((p) => {
+                const isDefault = p.templateId === store.defaultTemplateId
+                const masked = p.token || t('config.empty')
+                return h('div', {
+                  key: p.templateId,
+                  style: {
+                    border: `1px solid ${C.border1}`, borderRadius: 5, padding: '7px 9px',
+                    display: 'flex', alignItems: 'center', gap: 7, background: C.bg1,
+                  },
+                },
+                  h('div', { style: { flex: 1, minWidth: 0 } },
+                    h('div', { style: { fontSize: 12, color: C.text, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' } },
+                      p.name || '—', isDefault && h('span', { style: { fontSize: 10, color: '#1d4ed8', marginLeft: 6 } }, t('config.isDefault')),
+                    ),
+                    h('div', { style: { fontSize: 10, color: C.sub, marginTop: 2 } },
+                      `${t('config.env')}: ${t('env.' + p.env)} · ${t('config.token')}: ${masked} · ${t('config.id')}: ${p.id || '—'} · ${t('config.pin')}: ${p.pin || '—'}`),
+                  ),
+                  !isDefault && h('button', {
+                    type: 'button', style: { ...S.btnGhost, padding: '2px 7px', fontSize: 10 }, disabled: locked,
+                    onClick: () => act({ op: 'default', templateId: p.templateId }), 'aria-label': t('config.setDefault') + ' ' + p.name,
+                  }, t('config.setDefault')),
+                  h(TipBtn, {
+                    tip: t('config.edit'), disabled: locked, busy: opening === p.templateId || saving, onClick: () => openEdit(p),
+                  }, '✎'),
+                  h(TipBtn, {
+                    tip: t('config.remove'), danger: true, disabled: locked, busy: saving, onClick: () => act({ op: 'delete', templateId: p.templateId, expectedTemplateRevision: p.revision }),
+                  }, '×'),
+                )
+              }),
+          ),
+      )
+    }
+
+    // ── 单个沙箱的独立配置编辑器 ─────────────────────────────────────────
+    // 只读取这一个沙箱的原始快照。输入在取消时立即丢弃；冲突 409 不会覆盖输入，
+    // 只有用户明确点击“重新读取”才更新到服务端最新版本。
+    function SandboxConfigEditor({ t, target, onClose, onSaved, onGone }) {
+      const [snapshot, setSnapshot] = useState(null)
+      const [config, setConfig] = useState(null)
+      const [loading, setLoading] = useState(true)
+      const [saving, setSaving] = useState(false)
+      const [err, setErr] = useState('')
+      const [errCode, setErrCode] = useState('')
+      const [missing, setMissing] = useState(null)
+      const [templateChoices, setTemplateChoices] = useState(null)
+      const [chosenTemplate, setChosenTemplate] = useState('')
+      const [templateErr, setTemplateErr] = useState('')
+      const epochRef = useRef(0)
+      const busyRef = useRef(null)
+      const snapshotRef = useRef(null)
+      const configRef = useRef(null)
+
+      const acceptRead = (d, attempt) => {
+        if (epochRef.current !== attempt || busyRef.current?.epoch !== attempt) return false
+        if (!d || typeof d.config !== 'object' || d.config === null) throw new Error('读取配置失败')
+        const c = d.config
+        for (const key of ['name', 'env', 'token', 'id', 'pin']) {
+          if (typeof c[key] !== 'string') throw new Error('读取配置失败')
+        }
+        const snap = {
+          sandboxId: d.sandboxId || target.sandboxId, configId: d.configId, configRevision: d.configRevision,
+          config: { name: c.name, env: c.env, token: c.token, id: c.id, pin: c.pin },
+        }
+        if (!snap.configId || !Number.isSafeInteger(snap.configRevision)) throw new Error('读取配置失败')
+        snapshotRef.current = snap
+        configRef.current = snap.config
+        setSnapshot(snap); setConfig(snap.config); setMissing(null)
+        return true
+      }
+
+      const readLatest = async (mode) => {
+        if (busyRef.current) return
+        const attempt = ++epochRef.current
+        busyRef.current = { kind: 'read', epoch: attempt }
+        setLoading(true); setErr(''); setErrCode(''); setTemplateErr('')
+        try {
+          const d = await postJson('/sandbox-config', { op: 'edit', sandboxId: target.sandboxId })
+          acceptRead(d, attempt)
+        } catch (e) {
+          if (epochRef.current !== attempt || busyRef.current?.epoch !== attempt) return
+          if (e?.status === 410 || e?.code === 'SANDBOX_GONE') {
+            setErr(e.message); onGone && onGone(e.message); return
+          }
+          if (e?.code === 'CONFIG_MISSING') {
+            setMissing({ configId: e.configId || e.currentConfigId, configRevision: e.configRevision ?? e.currentConfigRevision })
+            snapshotRef.current = null; configRef.current = null; setSnapshot(null); setConfig(null)
+          }
+          setErr(e.message); setErrCode(e.code || '')
+        } finally {
+          if (epochRef.current === attempt && busyRef.current?.epoch === attempt) {
+            busyRef.current = null; setLoading(false); setSaving(false)
+          }
+        }
+      }
+
+      useEffect(() => {
+        readLatest('mount')
+        return () => {
+          const mine = busyRef.current?.epoch
+          if (mine !== undefined) busyRef.current = null
+          epochRef.current += 1
+          snapshotRef.current = null; configRef.current = null
+          void mine
+        }
+      }, [target.sandboxId])
+
+      useEffect(() => {
+        if (!missing) return undefined
+        let alive = true
+        setTemplateChoices(null); setTemplateErr('')
+        postJson('/templates', {}).then((d) => {
+          if (!alive) return
+          const usable = (d.templates || []).filter((x) => typeof x.token === 'string' && x.token.length > 0)
+          setTemplateChoices(usable)
+          const preferred = usable.find((x) => x.templateId === d.defaultTemplateId) || usable[0]
+          setChosenTemplate(preferred?.templateId || '')
+        }).catch((e) => { if (alive) { setTemplateChoices([]); setTemplateErr(e.message) } })
+        return () => { alive = false }
+      }, [missing && missing.configId, missing && missing.configRevision])
+
+      const editField = (key, value) => {
+        if (busyRef.current?.kind === 'write' || !configRef.current) return
+        const next = { ...configRef.current, [key]: value }
+        configRef.current = next
+        setConfig(next)
+      }
+
+      const dropRaw = () => {
+        epochRef.current += 1
+        busyRef.current = null
+        snapshotRef.current = null; configRef.current = null
+        setSnapshot(null); setConfig(null); setSaving(false); setLoading(false)
+      }
+      const cancel = () => { dropRaw(); onClose && onClose() }
+
+      const save = async () => {
+        const snap = snapshotRef.current
+        const cfg = configRef.current
+        if (!snap || !cfg || busyRef.current) return
+        const attempt = ++epochRef.current
+        busyRef.current = { kind: 'write', epoch: attempt }
+        setSaving(true); setErr(''); setErrCode('')
+        try {
+          const d = await postJson('/sandbox-config', {
+            op: 'save', sandboxId: snap.sandboxId, configId: snap.configId,
+            expectedConfigRevision: snap.configRevision,
+            config: { name: cfg.name, env: cfg.env, token: cfg.token, id: cfg.id, pin: cfg.pin },
+          })
+          if (epochRef.current !== attempt || busyRef.current?.epoch !== attempt) return
+          // 只有本次保存仍为当前代次才清空明文并通知父面板刷新。
+          snapshotRef.current = null; configRef.current = null
+          setSnapshot(null); setConfig(null)
+          onSaved && onSaved(d)
+          onClose && onClose()
+        } catch (e) {
+          if (epochRef.current !== attempt || busyRef.current?.epoch !== attempt) return
+          if (e?.status === 410 || e?.code === 'SANDBOX_GONE') {
+            setErr(e.message); onGone && onGone(e.message); return
+          }
+          setErr(e.message); setErrCode(e.code || '')
+          // 409（CONFIG_CONFLICT / CONFIG_ALREADY_PRESENT）刻意不重读、不覆盖输入。
+        } finally {
+          if (epochRef.current === attempt && busyRef.current?.epoch === attempt) {
+            busyRef.current = null; setSaving(false)
+          }
+        }
+      }
+
+      const adopt = async () => {
+        if (!missing || !chosenTemplate || busyRef.current) return
+        const attempt = ++epochRef.current
+        busyRef.current = { kind: 'write', epoch: attempt }
+        setSaving(true); setErr(''); setErrCode('')
+        try {
+          const d = await postJson('/sandbox-config', {
+            op: 'adopt-template', sandboxId: target.sandboxId, configId: missing.configId,
+            expectedConfigRevision: missing.configRevision ?? 0, templateId: chosenTemplate,
+          })
+          if (epochRef.current !== attempt || busyRef.current?.epoch !== attempt) return
+          setMissing(null); configRef.current = null
+          onSaved && onSaved(d)
+          onClose && onClose()
+        } catch (e) {
+          if (epochRef.current !== attempt || busyRef.current?.epoch !== attempt) return
+          if (e?.status === 410 || e?.code === 'SANDBOX_GONE') {
+            setErr(e.message); onGone && onGone(e.message); return
+          }
+          setErr(e.message); setErrCode(e.code || '')
+        } finally {
+          if (epochRef.current === attempt && busyRef.current?.epoch === attempt) {
+            busyRef.current = null; setSaving(false)
+          }
+        }
+      }
+
+      // 明确点击才重读，冲突后的输入原样保留直到这一刻。
+      const reload = () => { if (!saving) { readLatest('reload') } }
+
+      const closeButton = h('button', {
+        type: 'button', style: { ...S.btnGhost, padding: '2px 8px', fontSize: 14, lineHeight: 1.2 },
+        onClick: cancel, 'aria-label': t('sandboxConfig.close'), title: t('sandboxConfig.close'),
+      }, '×')
+
+      if (loading && !snapshot && !missing) {
+        return h('div', {
+          style: { position: 'fixed', inset: 0, zIndex: 1000, background: 'rgba(0,0,0,.35)', display: 'flex', alignItems: 'center', justifyContent: 'center' },
+          role: 'dialog', 'aria-modal': 'true', 'aria-label': t('sandboxConfig.title'),
+        }, h('div', { style: { background: C.bg0, border: `1px solid ${C.border1}`, borderRadius: 8, padding: 18, minWidth: 280 } },
+          h('div', { style: { display: 'flex', alignItems: 'center', gap: 8 } },
+            h('div', { style: { flex: 1, fontSize: 13, fontWeight: 600, color: C.text } }, t('sandboxConfig.title')), closeButton),
+          h('div', { style: { fontSize: 12, color: C.sub, marginTop: 8 } }, t('sandboxConfig.loading')),
+        ))
+      }
+
+      let body
+      if (missing) {
+        body = h('div', { style: { marginTop: 10 } },
+          h('div', { style: { fontSize: 13, color: C.text, fontWeight: 600 } }, t('sandboxConfig.adoptTitle')),
+          h('div', { style: { fontSize: 11, color: C.sub, lineHeight: 1.6, marginTop: 5 } }, t('sandboxConfig.adoptHint')),
+          h('div', { style: { fontSize: 11, color: C.sub, marginTop: 8, fontFamily: 'monospace' } }, `${target.sandboxId} · ${t('sandbox.configStateLabel')}: ${missing.configId || ''} · r${missing.configRevision ?? 0}`),
+          err && h('div', { role: 'alert', style: { fontSize: 12, color: C.err, marginTop: 7 } }, err),
+          templateErr && h('div', { role: 'alert', style: { fontSize: 12, color: C.err, marginTop: 7 } }, templateErr),
+          templateChoices === null
+            ? h('div', { style: { fontSize: 12, color: C.sub, marginTop: 8 } }, t('config.title') + '…')
+            : templateChoices.length === 0
+              ? h('div', { style: { fontSize: 12, color: C.sub, marginTop: 8 } }, t('config.empty'))
+              : h('div', { style: { display: 'flex', gap: 6, alignItems: 'center', marginTop: 9, flexWrap: 'wrap' } },
+                h('select', {
+                  style: { ...S.input, flex: 1, minWidth: 150 }, value: chosenTemplate, disabled: saving,
+                  'aria-label': t('sandboxConfig.adopt'),
+                  onChange: (e) => setChosenTemplate(e.target.value),
+                }, templateChoices.map((x) => h('option', { key: x.templateId, value: x.templateId },
+                  `${x.name || '—'} · ${t('env.' + x.env)} · ${t('config.token')} ${x.token}`))),
+                h('button', {
+                  type: 'button', style: { ...S.btnPrimary, padding: '5px 12px', fontSize: 12 }, disabled: saving || !chosenTemplate,
+                  onClick: adopt, 'aria-label': t('sandboxConfig.adopt'),
+                }, saving ? t('sandboxConfig.adopted') + '…' : t('sandboxConfig.adopt')),
+              ),
+          h('div', { style: { display: 'flex', gap: 6, marginTop: 12 } },
+            h('button', { type: 'button', style: { ...S.btnGhost, padding: '5px 12px', fontSize: 12 }, onClick: cancel }, t('config.cancel')),
+          ),
+        )
+      } else if (!snapshot || !config) {
+        body = h('div', { style: { marginTop: 10 } },
+          err && h('div', { role: 'alert', style: { fontSize: 12, color: C.err } }, err),
+          h('div', { style: { display: 'flex', gap: 6, marginTop: 12, flexWrap: 'wrap' } },
+            h('button', { type: 'button', style: { ...S.btnGhost, padding: '5px 12px', fontSize: 12 }, onClick: cancel }, t('config.cancel')),
+            !!errCode && h('button', { type: 'button', style: { ...S.btnGhost, padding: '5px 12px', fontSize: 12 }, onClick: reload, disabled: loading }, t('config.reload')),
+          ),
+        )
+      } else {
+        const inputStyle = { ...S.input, marginTop: 3 }
+        body = h('div', { style: { marginTop: 10, display: 'flex', flexDirection: 'column', gap: 8 } },
+          h('div', { style: { fontSize: 11, color: C.sub, lineHeight: 1.5 } }, t('sandboxConfig.hint')),
+          h('div', { style: { fontSize: 11, color: C.sub, fontFamily: 'monospace' } }, `${snapshot.sandboxId} · ${snapshot.configId} · r${snapshot.configRevision}`),
+          err && h('div', { role: 'alert', style: { fontSize: 12, color: C.err } }, err),
+          h('label', { style: { fontSize: 11, color: C.sub } }, t('config.name'),
+            h('input', {
+              type: 'text', style: inputStyle, value: config.name, 'aria-label': 'config.name',
+              autoComplete: 'off', disabled: saving, onChange: (e) => editField('name', e.target.value),
+            })),
+          h('label', { style: { fontSize: 11, color: C.sub } }, t('config.env'),
+            h('select', {
+              style: inputStyle, value: config.env, 'aria-label': 'config.env', disabled: saving,
+              onChange: (e) => editField('env', e.target.value),
+            }, ['test', 'preview', 'production'].map((v) => h('option', { key: v, value: v }, t('env.' + v))))),
+          h('label', { style: { fontSize: 11, color: C.sub } }, t('config.token'),
+            h('input', {
+              type: 'text', style: { ...inputStyle, fontFamily: 'monospace' }, value: config.token, 'aria-label': 'config.token',
+              autoComplete: 'off', spellCheck: false, disabled: saving,
+              onChange: (e) => editField('token', e.target.value),
+            })),
+          h('div', { style: { fontSize: 10, color: C.sub, lineHeight: 1.5 } }, t('config.tokenHint')),
+          h('label', { style: { fontSize: 11, color: C.sub } }, t('config.id'),
+            h('input', {
+              type: 'text', style: inputStyle, value: config.id, 'aria-label': 'config.id',
+              autoComplete: 'off', disabled: saving, onChange: (e) => editField('id', e.target.value),
+            })),
+          h('label', { style: { fontSize: 11, color: C.sub } }, t('config.pin'),
+            h('input', {
+              type: 'text', style: inputStyle, value: config.pin, 'aria-label': 'config.pin',
+              autoComplete: 'off', disabled: saving, onChange: (e) => editField('pin', e.target.value),
+            })),
+          h('div', { style: { display: 'flex', gap: 6, flexWrap: 'wrap' } },
+            h('button', {
+              type: 'button', style: { ...S.btnPrimary, padding: '5px 12px', fontSize: 12 },
+              disabled: saving || loading, onClick: save, 'aria-label': t('config.save'),
+            }, saving ? t('sandboxConfig.loading') : t('config.save')),
+            h('button', {
+              type: 'button', style: { ...S.btnGhost, padding: '5px 12px', fontSize: 12 },
+              onClick: cancel, 'aria-label': t('config.cancel'),
+            }, t('config.cancel')),
+            !!errCode && !saving && h('button', {
+              type: 'button', style: { ...S.btnGhost, padding: '5px 12px', fontSize: 12 },
+              onClick: reload, disabled: loading,
+            }, t('sandboxConfig.reload')),
           ),
         )
       }
 
-      // 列表态
-      return h('div', { style: { borderBottom: `1px solid ${C.border1}` } },
-        titleRow(h('button', {
-          style: { ...S.btnGhost, padding: '3px 10px', fontSize: 12, flexShrink: 0 },
-          onClick: () => setEditing({ env: 'test', name: '', token: '', id: '', pin: '' }),
-        }, '+ ' + t('config.add'))),
-        h('div', { style: { padding: '0 20px 16px', display: 'flex', flexDirection: 'column', gap: 8 } },
-          store.profiles.length === 0
-            ? h('div', { style: { ...S.card, color: C.sub, fontSize: 12 } }, t('config.empty'))
-            : store.profiles.map((p) => {
-              const isDefault = p.profileId === store.defaultId
-              return h('div', {
-                key: p.profileId,
-                style: {
-                  ...S.card, padding: '10px 12px',
-                  borderColor: isDefault ? 'var(--dsw-alias-state-warn-secondary)' : undefined,
-                },
-              },
-                h('div', { style: { display: 'flex', alignItems: 'center', gap: 6, marginBottom: 8, minWidth: 0 } },
-                  h('span', { style: { ...S.badge(S.envBadge(p.env)), flexShrink: 0, fontSize: 10, padding: '1px 6px' } }, t('env.' + p.env)),
-                  h('span', {
-                    style: {
-                      flex: 1, minWidth: 0, fontSize: 13, fontWeight: 600,
-                      color: 'var(--dsw-alias-label-primary)',
-                      overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
-                    },
-                  }, p.name),
-                  isDefault
-                    ? h('span', {
-                      style: {
-                        flexShrink: 0, fontSize: 10, lineHeight: '15px', padding: '0 6px', borderRadius: 3,
-                        color: 'var(--dsw-alias-state-warn-primary)',
-                        background: 'var(--dsw-alias-state-warn-tertiary)',
-                        border: '1px solid var(--dsw-alias-state-warn-secondary)',
-                        whiteSpace: 'nowrap',
-                      },
-                    }, t('config.isDefault'))
-                    : null,
-                  isDefault ? null : h(TipBtn, { tip: t('config.setDefault'), onClick: () => act({ op: 'default', id: p.profileId }) },
-                    h('svg', { viewBox: '0 0 16 16', width: 13, height: 13, 'aria-hidden': true },
-                      h('path', { d: 'M8 2l1.8 3.8 4.2.6-3 3 .7 4.2L8 11.6 4.3 13.6 5 9.4l-3-3 4.2-.6z', stroke: 'currentColor', 'stroke-width': 1.1, fill: 'none', 'stroke-linejoin': 'round' }),
-                    )),
-                  h(TipBtn, { tip: t('config.edit'), onClick: () => setEditing({ ...p }) },
-                    h('svg', { viewBox: '0 0 16 16', width: 13, height: 13, 'aria-hidden': true },
-                      h('path', { d: 'M11.5 2.5l2 2L5 13l-2.5.5.5-2.5z', stroke: 'currentColor', 'stroke-width': 1.2, 'stroke-linejoin': 'round', fill: 'none' }),
-                    )),
-                  store.profiles.length > 1 ? h(TipBtn, { tip: t('config.remove'), danger: true, onClick: () => act({ op: 'delete', id: p.profileId }) },
-                    h('svg', { viewBox: '0 0 16 16', width: 13, height: 13, 'aria-hidden': true },
-                      h('path', { d: 'M3 4h10M6.5 4V2.8h3V4M4.5 4l.6 8.2h5.8L11.5 4', stroke: 'currentColor', 'stroke-width': 1.2, fill: 'none', 'stroke-linejoin': 'round' }),
-                    )) : null,
-                ),
-                h('div', { style: { display: 'flex', gap: 8 } },
-                  field(t('config.pin'), p.pin, true),
-                  field(t('config.id'), p.id, true),
-                  field(t('config.token'), p.token, true),
-                ),
-              )
-            }),
-          err ? h('div', { style: { fontSize: 12, color: C.err } }, err) : null,
-        ),
-      )
+      return h('div', {
+        style: { position: 'fixed', inset: 0, zIndex: 1000, background: 'rgba(0,0,0,.35)', display: 'flex', alignItems: 'center', justifyContent: 'center' },
+        role: 'dialog', 'aria-modal': 'true', 'aria-label': t('sandboxConfig.title'),
+      }, h('div', {
+        style: {
+          background: C.bg0, border: `1px solid ${C.border1}`, borderRadius: 8, padding: 18,
+          width: 'min(520px, calc(100vw - 32px))', maxHeight: 'calc(100vh - 32px)', overflow: 'auto',
+          boxShadow: '0 12px 40px rgba(0,0,0,.25)', boxSizing: 'border-box',
+        },
+      },
+        h('div', { style: { display: 'flex', alignItems: 'center', gap: 8 } },
+          h('div', { style: { flex: 1, fontSize: 13, fontWeight: 600, color: C.text } }, t('sandboxConfig.title')), closeButton),
+        body,
+      ))
     }
-
     // ── 带 hover 浮层的图标按钮 ────────────────────────────
     function TipBtn({ tip, danger, disabled, busy, onClick, children }) {
       const [hover, setHover] = useState(false)
@@ -561,7 +1011,7 @@ window.__ModuleLoader__.load({
       return d + 'd' + (h % 24 ? ' ' + (h % 24) + 'h' : '')
     }
 
-    function SandboxRow({ t, sb, onRefresh, onDestroy, onArchive, onRestore, onClear, onVnc, onFiles, onShell, onCode }) {
+    function SandboxRow({ t, sb, onRefresh, onDestroy, onArchive, onRestore, onClear, onConfig, onVnc, onFiles, onShell, onCode }) {
       const [busy, setBusy] = useState('')
       const [, setTick] = useState(0)  // 60s 刷新相对时长
       useEffect(() => { const id = setInterval(() => setTick((n) => n + 1), 60000); return () => clearInterval(id) }, [])
@@ -572,7 +1022,9 @@ window.__ModuleLoader__.load({
       const doDestroy = async () => { setBusy('destroy'); try { await onDestroy(sb.sandboxId) } finally { setBusy('') } }
       const doArchive = async () => { setBusy('archive'); try { await onArchive(sb.sandboxId) } finally { setBusy('') } }
       const doRestore = async () => { setBusy('restore'); try { await onRestore(sb.sandboxId) } finally { setBusy('') } }
-      const doClear = async () => { setBusy('clear'); try { await onClear(sb.sandboxId) } finally { setBusy('') } }
+      // 清除本地记录必须携带打开本次操作时的配置代号与修订；旧版本会得到 409，
+      // 而不是删除已经改过配置的沙箱记录。网关沙箱本身不会被这里删除。
+      const doClear = async () => { setBusy('clear'); try { await onClear(sb) } finally { setBusy('') } }
 
       // 相对时长：RUNNING 用 now-createdAt，终态用 updatedAt
       const refTs = terminal ? sb.updatedAt : sb.createdAt
@@ -596,23 +1048,33 @@ window.__ModuleLoader__.load({
           h('div', { style: { flex: 1, minWidth: 0 } },
             h('div', { style: { fontSize: 13, color: C.text, fontFamily: 'monospace', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' } }, sb.sandboxId),
             h('div', { style: { display: 'flex', alignItems: 'center', gap: 6, marginTop: 2, minWidth: 0 } },
-              // 归属配置：一眼看出这个沙箱是哪个身份建的
-              h('span', {
+              // 独立快照标签：名称、环境和可用状态都来自这条沙箱自己的配置，
+              // 不是当前默认模板的名字（模板后来改名/删除也不会追改这里）。
+              h('span', { 'data-config-state': sb.configState || 'missing',
                 style: {
                   flexShrink: 0, fontSize: 10, lineHeight: '14px', padding: '0 5px', borderRadius: 3,
-                  color: sb.profileName ? '#1d4ed8' : C.sub,
-                  background: sb.profileName ? '#eff6ff' : 'transparent',
-                  border: `1px solid ${sb.profileName ? '#bfdbfe' : C.border1}`,
+                  color: sb.configState === 'ready' ? '#1d4ed8' : sb.configState === 'token-missing' ? '#9a6700' : C.sub,
+                  background: sb.configState === 'ready' ? '#eff6ff' : sb.configState === 'token-missing' ? '#fffbeb' : 'transparent',
+                  border: `1px solid ${sb.configState === 'ready' ? '#bfdbfe' : sb.configState === 'token-missing' ? '#fde68a' : C.border1}`,
                   overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: 140,
                 },
-                title: sb.profileName ? `${t('sandbox.profile')}：${sb.profileName}` : t('sandbox.profileUnknown'),
-              }, sb.profileName || t('sandbox.profileUnknown')),
+                title: `${t('sandbox.config')}: ${sb.configName || '—'} · ${sb.configEnv ? t('env.' + sb.configEnv) : '—'} · ${t('sandbox.configStateLabel')}: ${sb.configState ? (t('sandbox.configState.' + sb.configState) || sb.configState) : '—'}`,
+              }, sb.configName || t('sandbox.configState.missing')),
+              sb.configState && sb.configState !== 'ready' && h('span', {
+                style: { flexShrink: 0, fontSize: 10, color: sb.configState === 'token-missing' ? '#9a6700' : C.err },
+              }, t('sandbox.configState.' + sb.configState) || sb.configState),
               timeTip && h('span', { style: { fontSize: 10, color: C.sub, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' } }, timeTip),
             ),
           ),
           relText && h('span', { style: { fontSize: 11, color: C.sub, flexShrink: 0 } }, relText),
           // 操作图标组（与 ID 同行，靠右）
           h('div', { style: { display: 'flex', gap: 2, alignItems: 'center', flexShrink: 0 } },
+            // 独立配置编辑：对所有状态都开放，缺配置时由编辑器显式采用模板。
+            h('button', {
+              type: 'button', style: { ...S.btnGhost, padding: '2px 7px', fontSize: 11 }, disabled: !!busy,
+              title: t('sandbox.configEdit'), 'aria-label': t('sandbox.configEdit') + ' ' + sb.sandboxId,
+              onClick: () => onConfig(sb),
+            }, t('sandbox.config')),
             // VNC 远程桌面（显示器）
             sb.status === 'RUNNING' && h(TipBtn, {
               tip: t('vnc.desktop'), disabled: !!busy, busy: !!busy, onClick: () => onVnc(sb.sandboxId),
@@ -1292,12 +1754,28 @@ window.__ModuleLoader__.load({
       const [list, setList] = useState(null)
       const [creating, setCreating] = useState(false)
       const [err, setErr] = useState('')
-      const [cfgKey, setCfgKey] = useState(0)  // 配置保存后刷新
+      const [templates, setTemplates] = useState(null)
+      const [defaultTemplateId, setDefaultTemplateId] = useState('')
+      const [selectedTemplateId, setSelectedTemplateId] = useState('')
+      const [configTarget, setConfigTarget] = useState(null)
       const [vnc, setVnc] = useState(null)  // { id, closing } | null
       const [files, setFiles] = useState(null)  // { id, closing } | null
       const [shell, setShell] = useState(null)  // { id, closing } | null
       const [code, setCode] = useState(null)  // { id, closing } | null
       const timers = useRef({})
+
+      // 这里只拿模板掩码列表用于选择器；原始 Token 仅在点编辑时单独读取。
+      const loadTemplates = async () => {
+        try {
+          const d = await postJson('/templates', {})
+          const arr = d.templates || []
+          setTemplates(arr); setDefaultTemplateId(d.defaultTemplateId || '')
+          setSelectedTemplateId((prev) => arr.some((x) => x.templateId === prev) ? prev : '')
+        } catch (e) {
+          setErr(e.message)
+          setTemplates((prev) => prev ?? [])
+        }
+      }
 
       const loadList = async () => {
         try {
@@ -1315,20 +1793,45 @@ window.__ModuleLoader__.load({
       const pollOnce = async (sid) => {
         try {
           const d = await postJson('/status', { sandboxId: sid })
+          // stale 表示该沙箱的配置已换代或记录已清除；此时只刷新整表，
+          // 绝不能用不带配置代号/名称的临时响应覆盖当前行。
+          if (d.stale || !d.sandbox || !d.sandbox.configId) {
+            // Stop this loop before reloading: a gone row must not keep polling.
+            // If the refreshed row is still PENDING, loadList starts a fresh loop.
+            clearInterval(timers.current[sid]); delete timers.current[sid]
+            await loadList(); return
+          }
           setList((prev) => (prev || []).map((s) => s.sandboxId === sid ? d.sandbox : s))
           const st = d.sandbox?.status
           if (st !== 'PENDING' && st !== 'PAUSED') {
             clearInterval(timers.current[sid]); delete timers.current[sid]
           }
-        } catch { /* 轮询失败静默 */ }
+        } catch (e) {
+          // A 409/410 means the local owner snapshot changed or is gone. Refresh
+          // the list and stop this stale timer; transient errors stay silent.
+          if (e?.status === 409 || e?.status === 410) {
+            clearInterval(timers.current[sid]); delete timers.current[sid]
+            await loadList()
+          }
+        }
       }
 
-      useEffect(() => { loadList(); return () => { Object.values(timers.current).forEach(clearInterval); timers.current = {} } }, [cfgKey])
+      useEffect(() => {
+        loadList(); loadTemplates()
+        return () => { Object.values(timers.current).forEach(clearInterval); timers.current = {} }
+      }, [])
 
       const create = async () => {
+        if (!templates || templates.length === 0) return
+        const chosen = selectedTemplateId && templates.some((x) => x.templateId === selectedTemplateId) ? selectedTemplateId : ''
+        if (!chosen && !templates.some((x) => x.templateId === defaultTemplateId)) {
+          setErr(t('sandbox.noDefaultTemplate')); return
+        }
         setCreating(true); setErr('')
         try {
-          const d = await postJson('/create')
+          // 未选时省略 templateId，让服务端用已保存的默认模板；绝不在这里猜一个
+          // 并发删除后的名字，也不回退到旧 profiles。
+          const d = await postJson('/create', chosen ? { templateId: chosen } : {})
           setList((prev) => [d.sandbox, ...(prev || [])])
           // 启动轮询
           const sid = d.sandbox.sandboxId
@@ -1342,6 +1845,7 @@ window.__ModuleLoader__.load({
       const destroyOne = async (sid) => {
         try {
           const d = await postJson('/destroy', { sandboxId: sid })
+          if (d.stale || !d.sandbox || !d.sandbox.configId) { await loadList(); return }
           setList((prev) => (prev || []).map((s) => s.sandboxId === sid ? d.sandbox : s))
           clearInterval(timers.current[sid]); delete timers.current[sid]
         } catch (e) { setErr(e.message) }
@@ -1349,6 +1853,7 @@ window.__ModuleLoader__.load({
       const archiveOne = async (sid) => {
         try {
           const d = await postJson('/archive', { sandboxId: sid })
+          if (d.stale || !d.sandbox || !d.sandbox.configId) { await loadList(); return }
           setList((prev) => (prev || []).map((s) => s.sandboxId === sid ? d.sandbox : s))
           clearInterval(timers.current[sid]); delete timers.current[sid]
         } catch (e) { setErr(e.message) }
@@ -1356,6 +1861,7 @@ window.__ModuleLoader__.load({
       const restoreOne = async (sid) => {
         try {
           const d = await postJson('/restore', { sandboxId: sid })
+          if (d.stale || !d.sandbox || !d.sandbox.configId) { await loadList(); return }
           setList((prev) => (prev || []).map((s) => s.sandboxId === sid ? d.sandbox : s))
           // restore 是异步受理，启动轮询到 RUNNING
           if (!timers.current[sid]) {
@@ -1363,29 +1869,58 @@ window.__ModuleLoader__.load({
           }
         } catch (e) { setErr(e.message) }
       }
-      const clearOne = async (sid) => {
+      const clearOne = async (sb) => {
+        const sid = sb.sandboxId
         try {
-          await postJson('/clear', { sandboxId: sid })
+          // 以用户打开/点击时看到的配置代号和修订做比较交换，防止删掉已换代的行。
+          await postJson('/clear', { sandboxId: sid, configId: sb.configId, expectedConfigRevision: sb.configRevision })
           setList((prev) => (prev || []).filter((s) => s.sandboxId !== sid))
-        } catch (e) { setErr(e.message) }
+          clearInterval(timers.current[sid]); delete timers.current[sid]
+          if (configTarget?.sandboxId === sid) setConfigTarget(null)
+        } catch (e) {
+          setErr(e.message)
+          if (e?.status === 409 || e?.status === 410) await loadList()
+        }
       }
 
+      const hasTemplates = Array.isArray(templates) && templates.length > 0
+      const defaultTemplate = hasTemplates ? templates.find((x) => x.templateId === defaultTemplateId) : null
+      const selectedTemplate = hasTemplates && selectedTemplateId ? templates.find((x) => x.templateId === selectedTemplateId) : null
+      const canCreate = !!(selectedTemplate || defaultTemplate)
+
       return h('div', { style: { height: '100%', display: 'flex', flexDirection: 'column', background: C.bg1 } },
-        h(ConfigSection, { t, onSaved: () => setCfgKey((k) => k + 1) }),
+        h(TemplateSection, { t, onSaved: () => loadTemplates() }),
         // 沙箱列表区
         h('div', { style: { flex: 1, overflowY: 'auto', display: 'flex', flexDirection: 'column' } },
           // 列表头：标题左 + 创建按钮右
           h('div', { style: { padding: '10px 20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: `1px solid ${C.border1}` } },
             h('span', { style: { fontSize: 12, color: 'var(--dsw-alias-label-tertiary)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: 0.5 } }, t('sandbox.list')),
-            h('button', { style: S.btnPrimary, disabled: creating, onClick: create },
+            h('button', { style: S.btnPrimary, disabled: creating || !canCreate, onClick: create },
               creating ? t('sandbox.creating') : '+ ' + t('sandbox.create')),
           ),
+          // 初始模板选择器：明确展示这次新建会复制哪一个模板；模板为空时不能创建。
+          hasTemplates
+            ? h('div', { style: { padding: '7px 20px', display: 'flex', alignItems: 'center', gap: 7, flexWrap: 'wrap', borderBottom: `1px solid ${C.border1}`, background: C.bg0 } },
+              h('label', { style: { fontSize: 11, color: C.sub } }, `${t('sandbox.initialTemplate')}：`),
+              h('select', {
+                style: { ...S.input, padding: '3px 7px', fontSize: 11, flex: 1, minWidth: 150 },
+                value: selectedTemplateId || '', 'aria-label': t('sandbox.initialTemplate'), disabled: creating,
+                onChange: (e) => setSelectedTemplateId(e.target.value),
+              },
+                h('option', { value: '' }, defaultTemplate ? `${t('sandbox.defaultTemplate')}：${defaultTemplate.name || '—'}` : t('sandbox.noDefaultTemplate')),
+                templates.filter((x) => x.templateId !== defaultTemplateId).map((x) => h('option', { key: x.templateId, value: x.templateId },
+                  `${x.name || '—'} · ${t('env.' + x.env)}`)),
+              ),
+              h('span', { style: { fontSize: 10, color: C.sub, flexBasis: '100%', lineHeight: 1.5 } }, t('sandbox.initialTemplateHint')),
+            )
+            : h('div', { style: { padding: '7px 20px', fontSize: 11, color: hasTemplates ? C.sub : '#9a6700', borderBottom: `1px solid ${C.border1}`, background: C.bg0, lineHeight: 1.5 } },
+              templates === null ? '…' : t('sandbox.noTemplates')),
           err && h('div', { style: { padding: '8px 20px', fontSize: 12, color: C.err } }, err),
           list === null
             ? h('div', { style: { padding: '14px 20px', color: C.sub, fontSize: 13 } }, '…')
             : list.length === 0
               ? h('div', { style: { padding: '32px 20px', color: C.sub, fontSize: 13, textAlign: 'center' } }, t('sandbox.empty'))
-              : list.map((sb) => h(SandboxRow, { key: sb.sandboxId, t, sb, onRefresh: refreshOne, onDestroy: destroyOne, onArchive: archiveOne, onRestore: restoreOne, onClear: clearOne, onVnc: (id) => setVnc({ id, closing: false }), onFiles: (id) => setFiles({ id, closing: false }), onShell: (id) => setShell({ id, closing: false }), onCode: (id) => setCode({ id, closing: false }) })),
+              : list.map((sb) => h(SandboxRow, { key: sb.sandboxId, t, sb, onRefresh: refreshOne, onDestroy: destroyOne, onArchive: archiveOne, onRestore: restoreOne, onClear: clearOne, onConfig: (row) => setConfigTarget({ sandboxId: row.sandboxId }), onVnc: (id) => setVnc({ id, closing: false }), onFiles: (id) => setFiles({ id, closing: false }), onShell: (id) => setShell({ id, closing: false }), onCode: (id) => setCode({ id, closing: false }) })),
         ),
         // 遮罩：有任一浮层打开时显示，点击关闭最上层浮层
         (vnc || files || shell || code) && h('div', {
@@ -1424,6 +1959,13 @@ window.__ModuleLoader__.load({
             setCode((c) => c && { ...c, closing: true })
             setTimeout(() => setCode(null), 280)
           },
+        }),
+        configTarget && h(SandboxConfigEditor, {
+          // 每个目标独立挂载/代次，切换目标时上一目标的迟到响应不会把明文写进新目标。
+          key: configTarget.sandboxId, t, target: configTarget,
+          onClose: () => setConfigTarget(null),
+          onSaved: () => loadList(),
+          onGone: (message) => { setErr(message); setConfigTarget(null); loadList() },
         }),
       )
     }
